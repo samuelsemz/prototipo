@@ -1,0 +1,425 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{font-family:var(--font-sans);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)}
+.header{background:#0F6E56;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.header-left{display:flex;align-items:center;gap:12px}
+.logo-text{color:white;font-size:17px;font-weight:500;letter-spacing:-0.3px}
+.logo-sub{color:#9FE1CB;font-size:12px;margin-top:1px}
+.header-user{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border-radius:20px;padding:5px 12px 5px 6px;cursor:pointer}
+.av{width:26px;height:26px;border-radius:50%;background:#1D9E75;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:white}
+.av-name{font-size:13px;color:white;font-weight:500}
+.av-role{font-size:11px;color:#9FE1CB}
+.tabs{display:flex;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);overflow-x:auto}
+.tab{padding:11px 18px;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--color-text-secondary);border-bottom:2px solid transparent;transition:all 0.15s;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--color-text-primary);background:var(--color-background-primary)}
+.tab.on{color:#0F6E56;border-bottom-color:#0F6E56;font-weight:500;background:var(--color-background-primary)}
+.tab-dot{width:6px;height:6px;border-radius:50%;background:#E24B4A}
+.body{padding:20px}
+.screen{display:none}.screen.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 14px 12px}
+.card-n{font-size:24px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.card-l{font-size:12px;color:var(--color-text-secondary);margin-bottom:6px}
+.card-s{font-size:11px;color:var(--color-text-secondary);margin-top:4px}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:14px}
+.panel-h{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-align:left;padding:0 10px 8px;border-bottom:0.5px solid var(--color-border-tertiary);text-transform:uppercase;letter-spacing:.03em}
+td{padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.bg{background:#FCEBEB;color:#791F1F}
+.bw{background:#FAEEDA;color:#633806}
+.bs{background:#EAF3DE;color:#27500A}
+.bi{background:#E1F5EE;color:#085041}
+.bn{background:#F1EFE8;color:#444441}
+.bb{background:#E6F1FB;color:#0C447C}
+.btn{padding:6px 14px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;font-weight:500;border:none;transition:all .15s}
+.btn-p{background:#0F6E56;color:white}.btn-p:hover{background:#085041}
+.btn-o{background:transparent;border:0.5px solid var(--color-border-secondary);color:var(--color-text-primary)}.btn-o:hover{background:var(--color-background-secondary)}
+.btn-d{background:#A32D2D;color:white}
+.btn-s{background:#3B6D11;color:white}
+.btn-sm{padding:4px 10px;font-size:12px}
+.row{display:flex;gap:8px;margin-bottom:14px;align-items:center}
+.row input,.row select{font-size:13px;padding:8px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)}
+.row input{flex:1}
+.req-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.req-item:last-child{border-bottom:none}
+.req-info{flex:1}
+.req-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.req-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:500;color:var(--color-text-secondary)}
+.field input,.field select,.field textarea{font-size:13px;padding:8px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.notif-row{display:flex;gap:12px;padding:11px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:flex-start}
+.notif-row:last-child{border-bottom:none}
+.nd{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.notif-t{font-size:13px;color:var(--color-text-primary)}
+.notif-d{font-size:11px;color:var(--color-text-secondary);margin-top:3px}
+.bar-wrap{height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar{height:100%;background:#0F6E56;border-radius:3px}
+.empty{text-align:center;padding:32px;font-size:13px;color:var(--color-text-secondary)}
+.role-row{display:flex;gap:8px;margin-bottom:0}
+.rtab{flex:1;padding:8px;text-align:center;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);background:var(--color-background-secondary);transition:all .15s}
+.rtab.on{background:#0F6E56;color:white;border-color:#0F6E56;font-weight:500}
+.hint{font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 12px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.devol-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;margin-bottom:14px;font-size:13px}
+.devol-row{display:flex;justify-content:space-between;padding:3px 0}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#085041;color:white;padding:9px 20px;border-radius:20px;font-size:13px;display:none;z-index:999;white-space:nowrap}
+</style>
+
+<div class="app">
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="logo-text">SJ Biblioteca</div>
+      <div class="logo-sub">Sistema de gerenciamento</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div style="font-size:12px;color:#9FE1CB" id="roleHint">Modo: Funcionário</div>
+    <div class="header-user" onclick="toggleRole()">
+      <div class="av" id="hav">SA</div>
+      <div>
+        <div class="av-name" id="hname">Samuca</div>
+        <div class="av-role" id="hrole">Funcionário · trocar</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="tab on" onclick="go('inicio',this)">Início</div>
+  <div class="tab" onclick="go('acervo',this)">Livros</div>
+  <div class="tab staff-tab" onclick="go('usuarios',this)">Usuários</div>
+  <div class="tab" onclick="go('emprestimos',this)">Empréstimos <div class="tab-dot"></div></div>
+  <div class="tab" onclick="go('devolucoes',this)">Devoluções</div>
+  <div class="tab" onclick="go('avisos',this)">Avisos <div class="tab-dot"></div></div>
+  <div class="tab staff-tab" onclick="go('relatorios',this)">Relatórios</div>
+</div>
+
+<div class="body">
+
+<!-- INICIO -->
+<div class="screen on" id="s-inicio">
+  <div id="role-switcher" style="margin-bottom:14px">
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:6px">Simular perfil de acesso:</div>
+    <div class="role-row">
+      <div class="rtab on" id="rt-staff" onclick="setRole('staff')">Samuca — Funcionário</div>
+      <div class="rtab" id="rt-member" onclick="setRole('member')">Carlos — Membro</div>
+    </div>
+  </div>
+
+  <div class="cards" id="staffStats">
+    <div class="card"><div class="card-l">Livros no acervo</div><div class="card-n">1.248</div><div class="card-s">+12 este mês</div></div>
+    <div class="card"><div class="card-l">Empréstimos ativos</div><div class="card-n">87</div><div class="card-s">5 novos hoje</div></div>
+    <div class="card"><div class="card-l">Em atraso</div><div class="card-n" style="color:#A32D2D">14</div><div class="card-s">3 críticos</div></div>
+    <div class="card"><div class="card-l">Usuários</div><div class="card-n">342</div><div class="card-s">8 novos</div></div>
+  </div>
+  <div class="cards hidden" id="memberStats">
+    <div class="card"><div class="card-l">Meus empréstimos</div><div class="card-n">2</div><div class="card-s">ativos agora</div></div>
+    <div class="card"><div class="card-l">Em atraso</div><div class="card-n" style="color:#A32D2D">1</div><div class="card-s">O Hobbit</div></div>
+    <div class="card"><div class="card-l">Livros devolvidos</div><div class="card-n">8</div><div class="card-s">no histórico</div></div>
+    <div class="card"><div class="card-l">Disponíveis</div><div class="card-n">1.161</div><div class="card-s">para pegar</div></div>
+  </div>
+
+  <div class="two">
+    <div class="panel" id="pendPanel">
+      <div class="panel-h">Solicitações pendentes <span class="badge bw">3</span></div>
+      <div id="reqList">
+        <div class="req-item"><div class="req-info"><div class="req-title">Breve História do Tempo</div><div class="req-sub">Ana Lima · há 2h</div></div><button class="btn btn-s btn-sm" onclick="aprovar(this)">Aprovar</button>&nbsp;<button class="btn btn-o btn-sm" onclick="recusar(this)">Recusar</button></div>
+        <div class="req-item"><div class="req-info"><div class="req-title">A Arte da Guerra</div><div class="req-sub">Roberto C. · há 4h</div></div><button class="btn btn-s btn-sm" onclick="aprovar(this)">Aprovar</button>&nbsp;<button class="btn btn-o btn-sm" onclick="recusar(this)">Recusar</button></div>
+        <div class="req-item"><div class="req-info"><div class="req-title">Cem Anos de Solidão</div><div class="req-sub">Patrícia G. · há 6h</div></div><button class="btn btn-s btn-sm" onclick="aprovar(this)">Aprovar</button>&nbsp;<button class="btn btn-o btn-sm" onclick="recusar(this)">Recusar</button></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-h">Devoluções em atraso</div>
+      <table>
+        <thead><tr><th>Usuário</th><th>Livro</th><th>Atraso</th></tr></thead>
+        <tbody>
+          <tr><td>Pedro R.</td><td>Dom Casmurro</td><td><span class="badge bg">+12 dias</span></td></tr>
+          <tr><td>Ana Lima</td><td>O Hobbit</td><td><span class="badge bg">+6 dias</span></td></tr>
+          <tr><td>Marcos A.</td><td>Arte da Guerra</td><td><span class="badge bw">+2 dias</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-h">Mais emprestados este mês</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span>O Senhor dos Anéis</span><span style="color:var(--color-text-secondary)">34</span></div><div class="bar-wrap"><div class="bar" style="width:100%"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span>Sapiens</span><span style="color:var(--color-text-secondary)">28</span></div><div class="bar-wrap"><div class="bar" style="width:82%"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span>1984</span><span style="color:var(--color-text-secondary)">21</span></div><div class="bar-wrap"><div class="bar" style="width:62%"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span>A Metamorfose</span><span style="color:var(--color-text-secondary)">17</span></div><div class="bar-wrap"><div class="bar" style="width:50%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ACERVO -->
+<div class="screen" id="s-acervo">
+  <div class="row">
+    <input type="text" placeholder="Buscar livro por título, autor ou ISBN..." oninput="filtrar(this)">
+    <select onchange="filtrarCat(this)" style="min-width:140px">
+      <option value="">Todas as categorias</option>
+      <option>Fantasia</option><option>Ficção</option><option>Não ficção</option><option>Romance</option><option>Ciência</option>
+    </select>
+    <button class="btn btn-p staff-el" onclick="showForm('formLivro')">+ Novo livro</button>
+  </div>
+
+  <div id="formLivro" style="display:none" class="panel">
+    <div class="panel-h">Adicionar livro</div>
+    <div class="grid2">
+      <div class="field" style="grid-column:1/-1"><label>Título</label><input type="text" placeholder="Ex: O Pequeno Príncipe" id="fTitulo"></div>
+      <div class="field"><label>Autor</label><input type="text" placeholder="Autor" id="fAutor"></div>
+      <div class="field"><label>Categoria</label><select id="fCat"><option>Fantasia</option><option>Ficção</option><option>Não ficção</option><option>Romance</option><option>Ciência</option></select></div>
+      <div class="field"><label>ISBN</label><input type="text" placeholder="978-..."></div>
+      <div class="field"><label>Quantidade</label><input type="number" value="1" min="1" id="fQtd"></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-p" onclick="salvarLivro()">Salvar livro</button>
+      <button class="btn btn-o" onclick="hideForm('formLivro')">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <table id="livrosTable">
+      <thead><tr><th>Título</th><th>Autor</th><th>Categoria</th><th>Disponível</th><th></th></tr></thead>
+      <tbody id="livrosTbody">
+        <tr><td><span style="font-weight:500">O Senhor dos Anéis</span></td><td>J.R.R. Tolkien</td><td><span class="badge bb">Fantasia</span></td><td>2 / 5</td><td><button class="btn btn-p btn-sm member-el" onclick="pedirEmp('O Senhor dos Anéis')">Pedir empréstimo</button></td></tr>
+        <tr><td><span style="font-weight:500">1984</span></td><td>George Orwell</td><td><span class="badge bn">Ficção</span></td><td>3 / 4</td><td><button class="btn btn-p btn-sm member-el" onclick="pedirEmp('1984')">Pedir empréstimo</button></td></tr>
+        <tr><td><span style="font-weight:500">Sapiens</span></td><td>Yuval Noah Harari</td><td><span class="badge bw">Não ficção</span></td><td>1 / 3</td><td><button class="btn btn-p btn-sm member-el" onclick="pedirEmp('Sapiens')">Pedir empréstimo</button></td></tr>
+        <tr><td><span style="font-weight:500">Dom Casmurro</span></td><td>Machado de Assis</td><td><span class="badge bs">Romance</span></td><td>0 / 2</td><td><button class="btn btn-o btn-sm member-el" disabled>Indisponível</button></td></tr>
+        <tr><td><span style="font-weight:500">Breve História do Tempo</span></td><td>Stephen Hawking</td><td><span class="badge bi">Ciência</span></td><td>4 / 4</td><td><button class="btn btn-p btn-sm member-el" onclick="pedirEmp('Breve História do Tempo')">Pedir empréstimo</button></td></tr>
+        <tr><td><span style="font-weight:500">A Metamorfose</span></td><td>Franz Kafka</td><td><span class="badge bn">Ficção</span></td><td>2 / 3</td><td><button class="btn btn-p btn-sm member-el" onclick="pedirEmp('A Metamorfose')">Pedir empréstimo</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- USUARIOS -->
+<div class="screen" id="s-usuarios">
+  <div class="row">
+    <input type="text" placeholder="Buscar usuário...">
+    <button class="btn btn-p" onclick="showForm('formUser')">+ Novo usuário</button>
+  </div>
+  <div id="formUser" style="display:none" class="panel">
+    <div class="panel-h">Cadastrar usuário</div>
+    <div class="grid2">
+      <div class="field" style="grid-column:1/-1"><label>Nome completo</label><input type="text" placeholder="Nome do usuário"></div>
+      <div class="field"><label>E-mail</label><input type="email" placeholder="email@exemplo.com"></div>
+      <div class="field"><label>Telefone</label><input type="text" placeholder="(44) 99999-9999"></div>
+      <div class="field"><label>Tipo de acesso</label><select><option>Membro</option><option>Funcionário</option></select></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-p" onclick="salvarUser()">Cadastrar</button>
+      <button class="btn btn-o" onclick="hideForm('formUser')">Cancelar</button>
+    </div>
+  </div>
+  <div class="panel">
+    <table>
+      <thead><tr><th>Nome</th><th>Tipo</th><th>Empréstimos</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="background:#085041">CL</div>Carlos Lima</div></td><td><span class="badge bi">Membro</span></td><td>2</td><td><span class="badge bs">Em dia</span></td><td><button class="btn btn-o btn-sm">Ver</button></td></tr>
+        <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="background:#633806">JS</div>Julia Santos</div></td><td><span class="badge bi">Membro</span></td><td>1</td><td><span class="badge bs">Em dia</span></td><td><button class="btn btn-o btn-sm">Ver</button></td></tr>
+        <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="background:#791F1F">PR</div>Pedro Rocha</div></td><td><span class="badge bi">Membro</span></td><td>3</td><td><span class="badge bg">Atrasado</span></td><td><button class="btn btn-o btn-sm">Ver</button></td></tr>
+        <tr><td><div style="display:flex;align-items:center;gap:8px"><div class="av">SA</div>Samuca</div></td><td><span class="badge bn">Funcionário</span></td><td>—</td><td><span class="badge bs">Ativo</span></td><td><button class="btn btn-o btn-sm">Ver</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- EMPRESTIMOS -->
+<div class="screen" id="s-emprestimos">
+  <div class="hint staff-el">Como funcionário, você vê todos os empréstimos e pode notificar usuários em atraso.</div>
+  <div class="hint member-el" style="display:none">Seus livros atualmente emprestados aparecem aqui.</div>
+  <div class="panel" id="empStaff">
+    <div class="panel-h">Todos os empréstimos <span class="badge bi">87 ativos</span></div>
+    <table>
+      <thead><tr><th>Usuário</th><th>Livro</th><th>Devolução</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Pedro Rocha</td><td>Dom Casmurro</td><td>10/03</td><td><span class="badge bg">Atrasado</span></td><td><button class="btn btn-o btn-sm" onclick="notificar('Pedro Rocha')">Notificar</button></td></tr>
+        <tr><td>Ana Lima</td><td>O Hobbit</td><td>10/03</td><td><span class="badge bg">Atrasado</span></td><td><button class="btn btn-o btn-sm" onclick="notificar('Ana Lima')">Notificar</button></td></tr>
+        <tr><td>Carlos Lima</td><td>Senhor dos Anéis</td><td>20/03</td><td><span class="badge bw">Vence em breve</span></td><td><button class="btn btn-o btn-sm" onclick="notificar('Carlos Lima')">Notificar</button></td></tr>
+        <tr><td>Julia Santos</td><td>1984</td><td>28/03</td><td><span class="badge bs">Em dia</span></td><td>—</td></tr>
+        <tr><td>Lara Ferreira</td><td>Sapiens</td><td>02/04</td><td><span class="badge bs">Em dia</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="empMember" style="display:none">
+    <div class="panel">
+      <div class="panel-h">Meus livros ativos</div>
+      <table>
+        <thead><tr><th>Livro</th><th>Retirada</th><th>Devolução</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><span style="font-weight:500">O Hobbit</span></td><td>01/03</td><td>16/03</td><td><span class="badge bg">Atrasado</span></td></tr>
+          <tr><td><span style="font-weight:500">Sapiens</span></td><td>10/03</td><td>25/03</td><td><span class="badge bw">Vence em breve</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="panel-h">Histórico</div>
+      <table>
+        <thead><tr><th>Livro</th><th>Período</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>A Metamorfose</td><td>Jan – Fev 2026</td><td><span class="badge bs">Devolvido</span></td></tr>
+          <tr><td>1984</td><td>Dez 2025</td><td><span class="badge bs">Devolvido</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- DEVOLUÇÕES -->
+<div class="screen" id="s-devolucoes">
+  <div class="panel staff-el">
+    <div class="panel-h">Registrar devolução</div>
+    <div class="grid2">
+      <div class="field"><label>Usuário</label>
+        <select id="devUser" onchange="calcMulta()">
+          <option value="0">Pedro Rocha (12 dias atraso)</option>
+          <option value="6">Ana Lima (6 dias atraso)</option>
+          <option value="0" data-ok="1">Carlos Lima (em dia)</option>
+        </select>
+      </div>
+      <div class="field"><label>Livro</label><select><option>Dom Casmurro</option><option>O Hobbit</option><option>O Senhor dos Anéis</option></select></div>
+    </div>
+    <div class="devol-box" id="multaBox">
+      <div class="devol-row"><span style="color:var(--color-text-secondary)">Dias em atraso:</span><span id="diasAtraso" style="color:#A32D2D;font-weight:500">12 dias</span></div>
+      <div class="devol-row"><span style="color:var(--color-text-secondary)">Multa (R$ 0,50/dia):</span><span id="valorMulta" style="color:#A32D2D;font-weight:500">R$ 6,00</span></div>
+    </div>
+    <button class="btn btn-p" onclick="confirmarDevol()">Confirmar devolução</button>
+  </div>
+  <div class="panel">
+    <div class="panel-h">Devoluções de hoje <span class="badge bs">3</span></div>
+    <table>
+      <thead><tr><th>Usuário</th><th>Livro</th><th>Horário</th><th>Multa</th></tr></thead>
+      <tbody>
+        <tr><td>Lara Ferreira</td><td>Sapiens</td><td>09:15</td><td>—</td></tr>
+        <tr><td>Marcos Alves</td><td>Arte da Guerra</td><td>11:32</td><td><span class="badge bg">R$ 1,50</span></td></tr>
+        <tr><td>Beatriz Costa</td><td>Harry Potter</td><td>14:05</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- AVISOS -->
+<div class="screen" id="s-avisos">
+  <div class="panel">
+    <div class="panel-h">Suas notificações</div>
+    <div class="notif-row"><div class="nd" style="background:#E24B4A"></div><div><div class="notif-t"><span style="font-weight:500">Livro em atraso</span> — O Hobbit deveria ter voltado há 6 dias.</div><div class="notif-d">Hoje, 08:00</div></div></div>
+    <div class="notif-row"><div class="nd" style="background:#EF9F27"></div><div><div class="notif-t"><span style="font-weight:500">Lembrete</span> — Sapiens vence em 9 dias (25/03). Renove se precisar.</div><div class="notif-d">Hoje, 08:00</div></div></div>
+    <div class="notif-row"><div class="nd" style="background:#1D9E75"></div><div><div class="notif-t"><span style="font-weight:500">Aprovado!</span> — Seu pedido de Sapiens foi aprovado. Retire em até 3 dias.</div><div class="notif-d">10/03/2026</div></div></div>
+    <div class="notif-row"><div class="nd" style="background:#378ADD"></div><div><div class="notif-t"><span style="font-weight:500">Disponível</span> — Dom Casmurro está disponível para retirada.</div><div class="notif-d">08/03/2026</div></div></div>
+  </div>
+  <div class="panel staff-el">
+    <div class="panel-h">Enviar aviso para usuários</div>
+    <div class="field"><label>Destinatário</label><select><option>Todos em atraso</option><option>Todos os membros</option><option>Usuário específico</option></select></div>
+    <div class="field"><label>Mensagem</label><textarea rows="3" placeholder="Digite o aviso aqui..."></textarea></div>
+    <button class="btn btn-p" onclick="toast('Aviso enviado!')">Enviar aviso</button>
+  </div>
+</div>
+
+<!-- RELATÓRIOS -->
+<div class="screen" id="s-relatorios">
+  <div class="cards">
+    <div class="card"><div class="card-l">Empréstimos no mês</div><div class="card-n">143</div><div class="card-s">↑ 12% vs. mês ant.</div></div>
+    <div class="card"><div class="card-l">Taxa de devolução</div><div class="card-n">91%</div><div class="card-s">↑ 3% melhora</div></div>
+    <div class="card"><div class="card-l">Usuários ativos</div><div class="card-n">218</div><div class="card-s">de 342 cadastrados</div></div>
+    <div class="card"><div class="card-l">Multas arrecadadas</div><div class="card-n">R$87</div><div class="card-s">este mês</div></div>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <div class="panel-h">Usuários em atraso</div>
+      <table>
+        <thead><tr><th>Usuário</th><th>Livros</th><th>Atraso</th></tr></thead>
+        <tbody>
+          <tr><td>Pedro Rocha</td><td>2</td><td><span class="badge bg">+12 dias</span></td></tr>
+          <tr><td>Ana Lima</td><td>1</td><td><span class="badge bg">+6 dias</span></td></tr>
+          <tr><td>Marcos Alves</td><td>1</td><td><span class="badge bw">+2 dias</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <div class="panel-h">Categorias populares</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span>Fantasia</span><span style="color:var(--color-text-secondary)">38%</span></div><div class="bar-wrap"><div class="bar" style="width:38%"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span>Ficção</span><span style="color:var(--color-text-secondary)">27%</span></div><div class="bar-wrap"><div class="bar" style="width:27%"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span>Não ficção</span><span style="color:var(--color-text-secondary)">21%</span></div><div class="bar-wrap"><div class="bar" style="width:21%"></div></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span>Ciência</span><span style="color:var(--color-text-secondary)">14%</span></div><div class="bar-wrap"><div class="bar" style="width:14%"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-h">Exportar relatório</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-o" onclick="toast('Relatório exportado!')">Empréstimos por período</button>
+      <button class="btn btn-o" onclick="toast('Relatório exportado!')">Usuários em atraso</button>
+      <button class="btn btn-o" onclick="toast('Relatório exportado!')">Acervo completo</button>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+let role='staff';
+function go(id,el){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  el.classList.add('on');
+}
+function setRole(r){
+  role=r;
+  const isStaff=r==='staff';
+  document.getElementById('rt-staff').classList.toggle('on',isStaff);
+  document.getElementById('rt-member').classList.toggle('on',!isStaff);
+  document.getElementById('hav').textContent=isStaff?'SA':'CL';
+  document.getElementById('hname').textContent=isStaff?'Samuca':'Carlos';
+  document.getElementById('hrole').textContent=isStaff?'Funcionário · trocar':'Membro · trocar';
+  document.getElementById('roleHint').textContent='Modo: '+(isStaff?'Funcionário':'Membro');
+  document.querySelectorAll('.staff-el').forEach(e=>e.style.display=isStaff?'':'none');
+  document.querySelectorAll('.member-el').forEach(e=>e.style.display=isStaff?'none':'');
+  document.querySelectorAll('.staff-tab').forEach(e=>e.style.display=isStaff?'':'none');
+  document.getElementById('staffStats').classList.toggle('hidden',!isStaff);
+  document.getElementById('memberStats').classList.toggle('hidden',isStaff);
+  document.getElementById('pendPanel').style.display=isStaff?'':'none';
+  if(document.getElementById('empStaff'))document.getElementById('empStaff').style.display=isStaff?'':'none';
+  if(document.getElementById('empMember'))document.getElementById('empMember').style.display=isStaff?'none':'';
+  toast('Modo '+(isStaff?'Funcionário (Samuca)':'Membro (Carlos)')+' ativado');
+}
+function toggleRole(){setRole(role==='staff'?'member':'staff')}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2400);
+}
+function aprovar(btn){const r=btn.closest('.req-item');const n=r.querySelector('.req-title').textContent;r.remove();toast('Empréstimo de "'+n+'" aprovado!')}
+function recusar(btn){const r=btn.closest('.req-item');r.remove();toast('Solicitação recusada.')}
+function pedirEmp(t){toast('Solicitação de "'+t+'" enviada! Aguarde aprovação.')}
+function notificar(n){toast('Notificação enviada para '+n+'.')}
+function showForm(id){document.getElementById(id).style.display='block'}
+function hideForm(id){document.getElementById(id).style.display='none'}
+function salvarLivro(){const t=document.getElementById('fTitulo').value;if(!t){toast('Digite o título do livro.');return}toast('Livro "'+t+'" adicionado!');hideForm('formLivro')}
+function salvarUser(){toast('Usuário cadastrado!');hideForm('formUser')}
+function confirmarDevol(){toast('Devolução registrada com sucesso!')}
+function calcMulta(){
+  const sel=document.getElementById('devUser');
+  const dias=parseInt(sel.options[sel.selectedIndex].getAttribute('data-dias')||'0')||[12,6,0][sel.selectedIndex];
+  document.getElementById('diasAtraso').textContent=dias>0?dias+' dias':'Nenhum';
+  document.getElementById('valorMulta').textContent=dias>0?'R$ '+(dias*0.5).toFixed(2):'—';
+  document.getElementById('diasAtraso').style.color=dias>0?'#A32D2D':'var(--color-text-primary)';
+  document.getElementById('valorMulta').style.color=dias>0?'#A32D2D':'var(--color-text-primary)';
+}
+function filtrar(inp){}
+function filtrarCat(sel){}
+document.querySelectorAll('.member-el').forEach(e=>e.style.display='none');
+</script>
